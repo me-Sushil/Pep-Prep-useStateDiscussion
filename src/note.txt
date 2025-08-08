@@ -1,0 +1,95 @@
+8/8/2025 Pep Question
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+```js
+const App = () => {
+  const [count, setCount] = useState(0);
+  setCount(count + 1);
+  const handleClick = () => count + 1;
+  return (
+    <>
+    <p>{count}</p>
+    <button onClick={handleClick}>BTN</button>
+     </>
+  );
+};
+There's a mistake in the above React code. 
+Write a prompt that explain 3WH (What, Why, Where, How).
+```
+
+//////////////////////////////////////////////////////////////////
+
+Prompt 
+
+////////////////////////////////////////////////////////
+
+```js
+#Persona: Expert Software Developer   
+
+#Code
+const App = () => {
+  const [count, setCount] = useState(0);
+  setCount(count + 1);
+  const handleClick = () => count + 1;
+  return (
+    <>
+      <p>{count}</p>
+      <button onClick={handleClick}>BTN</button>
+    </>
+  );
+};
+
+
+#Task: Analyze the provided React component code. 
+Use the 3WH framework (What, Why, Where, How) to 
+explain the mistake present in the code. Provide 
+clear explanations to help understand the issue, 
+why it is issue and how it affects the component's behavior. 
+
+#Output
+- What is the mistake in the code?  
+- Why does this mistake cause problems in the React component?  
+- Where exactly in the code does this mistake occur?  
+- How would you fix this mistake to ensure the component works correctly?
+```
+
+////////////////////////////////////////////////////////////////
+
+Link
+///////////////////////////////////////////////////////
+Chatgpt responce on prompt
+
+
+https://chatgpt.com/share/6894a43d-64dc-8001-a5fb-f0edfb7dbe03
+
+///////////////////////////////////////////////////////////
+
+
+
+
+8/8/2025 Prep Question 
+https://leetcode.com/problems/count-substrings-starting-and-ending-with-given-character/
+
+function countSubstrings(s, c) {
+  const stack = [];   // Stack to keep track of indices where character c appears
+  let count = 0;      // Total count of substrings starting and ending with c
+
+  // Loop through each character in the string s
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === c) {                 // Check if current character is c
+      // For each new 'c' found:
+      // - It forms a substring of length 1 by itself
+      // - It forms new substrings with all previous occurrences of c (stored in stack)
+      count += stack.length + 1;     // Add all new substrings count
+      stack.push(i);                 // Push current index to stack for future pairing
+    }
+  }
+
+  return count;  // Return total count of substrings
+}
+
+
+https://leetcode.com/problems/count-substrings-starting-and-ending-with-given-character/
+
+
